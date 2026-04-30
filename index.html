@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>WhatsApp Banding | Multi Bahasa</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #05080f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+      font-family: system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', sans-serif;
+    }
+
+    /* card utama - rapi di HP */
+    .card {
+      max-width: 500px;
+      width: 100%;
+      background: #0f1219;
+      border-radius: 28px;
+      padding: 20px 18px 24px;
+      border: 1px solid #252a33;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #f0f3fc;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .subhead {
+      color: #8e9aaf;
+      font-size: 0.75rem;
+      margin-bottom: 24px;
+      border-left: 2px solid #2dd4bf;
+      padding-left: 10px;
+    }
+
+    /* form group */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #d1def0;
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .prefix {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #7e8aa8;
+      font-weight: 500;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    input {
+      width: 100%;
+      background: #0a0d12;
+      border: 1.5px solid #262d38;
+      border-radius: 44px;
+      padding: 14px 16px 14px 44px;
+      color: #ffffff;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #2dd4bf;
+      box-shadow: 0 0 0 2px rgba(45,212,191,0.2);
+    }
+
+    input::placeholder {
+      color: #3e4a5f;
+      font-size: 0.9rem;
+    }
+
+    .error-msg {
+      color: #f97373;
+      font-size: 0.7rem;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* template grid - rapih mobile */
+    .template-section {
+      margin: 20px 0 18px;
+    }
+
+    .template-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .template-btn {
+      background: #11161f;
+      border: 1px solid #2e3542;
+      border-radius: 60px;
+      padding: 8px 18px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #cbdaf5;
+      cursor: pointer;
+      transition: 0.2s;
+      flex: 1 0 auto;
+      text-align: center;
+      min-width: 70px;
+    }
+
+    .template-btn.active {
+      background: #1d3a3f;
+      border-color: #2dd4bf;
+      color: #d2fef8;
+    }
+
+    /* preview card */
+    .preview-card {
+      background: #080b10;
+      border-radius: 24px;
+      padding: 14px 16px;
+      margin: 18px 0 22px;
+      border-left: 3px solid #2dd4bf;
+    }
+
+    .preview-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #7285aa;
+      margin-bottom: 8px;
+    }
+
+    .preview-content {
+      font-size: 0.78rem;
+      color: #e0eaff;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      font-family: 'SF Mono', monospace;
+      word-break: break-word;
+    }
+
+    /* tombol utama */
+    .primary-btn {
+      width: 100%;
+      background: #1a2b30;
+      border: 1px solid #2dd4bfaa;
+      border-radius: 50px;
+      padding: 14px 0;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #ffffff;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
+      background: #244249;
+    }
+
+    footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.65rem;
+      color: #4c5a72;
+    }
+
+    /* HAPUS semua lingkaran hijau & merah -> tidak ada link/block berlebih */
+    .no-bullet {
+      list-style: none;
+    }
+    /* tidak ada contoh link, tidak ada blok tambahan */
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>📱 WhatsApp Banding</h1>
+  <div class="subhead">Multi bahasa • kirim ke support@whatsapp.com</div>
+
+  <!-- Input nomor -->
+  <div class="form-group">
+    <label>📞 Nomor WhatsApp</label>
+    <div class="input-wrapper">
+      <span class="prefix">+</span>
+      <input type="tel" id="phoneNumber" placeholder="628123456789" inputmode="numeric">
+    </div>
+    <div id="numberError" class="error-msg" style="display: none;"></div>
+  </div>
+
+  <!-- Template bahasa (4 pilihan) -->
+  <div class="template-section">
+    <label>🌐 Pilih Bahasa / Template</label>
+    <div class="template-grid" id="templateContainer">
+      <button data-temp="1" class="template-btn">🇬🇧 English</button>
+      <button data-temp="2" class="template-btn">🇪🇸 Español</button>
+      <button data-temp="3" class="template-btn">🇫🇷 Français</button>
+      <button data-temp="4" class="template-btn">🇩🇪 Deutsch</button>
+    </div>
+  </div>
+
+  <!-- Preview email (terisi random nama dari 20 pilihan) -->
+  <div class="preview-card">
+    <div class="preview-label">📄 PRATINJAU EMAIL</div>
+    <div class="preview-content" id="previewBox">
+      Isi nomor & pilih bahasa...
+    </div>
+  </div>
+
+  <button id="sendBtn" class="primary-btn">
+    ✉️ Kirim Banding via Gmail
+  </button>
+  <footer>Email akan terbuka di Gmail / mail client</footer>
+</div>
+
+<script>
+  // ---------- DAFTAR 20 NAMA RANDOM (berbeda-beda) ----------
+  const nameList = [
+    "Ahmad Fauzan", "Siti Nurhaliza", "Muhammad Rizki", "Clara Maharani", "Kevin Wijaya",
+    "Nadia Putri", "Budi Santoso", "Jessica Kirana", "Rangga Aditya", "Dewi Sartika",
+    "William Tanujaya", "Putri Amelia", "Hendra Saputra", "Natasya Aulia", "Reza Maulana",
+    "Olivia Christy", "Bagas Prakoso", "Felicia Amanda", "Dimas Prasetyo", "Angelina Kurniawan"
+  ];
+  
+  // Fungsi random nama (berbeda setiap refresh atau bisa acak setiap preview)
+  let currentRandomName = "";
+  function pickRandomName() {
+    const randomIndex = Math.floor(Math.random() * nameList.length);
+    return nameList[randomIndex];
+  }
+  
+  // inisialisasi nama random saat load & bisa juga di klik template atau saat ganti nomor tetap sama? lebih baik 
+  // biar konsisten di sesi, tapi kita bisa biarkan nama berubah tiap kali preview direfresh (tekan template atau input)
+  // agar lebih hidup, kita perbaharui secara opsional, namun sesuai permintaan: "tambah nama random minimal 20 beda beda"
+  // Saat template dipilih / nomor diubah => generate nama baru (agar variatif)
+  
+  // Template multilingual (4 bahasa, dengan format persis yang diminta)
+  const templatesData = {
+    1: { // English
+      subject: "Request for Help – Unable to Register Phone Number",
+      bodyTemplate: "Hello WhatsApp team, my name is (NAME). I'm having trouble registering my phone number (+NUMBER). I keep getting a 'login unavailable' error. Please help me resolve this issue."
+    },
+    2: { // Español
+      subject: "Solicitud de ayuda – No puedo registrar mi número",
+      bodyTemplate: "Hola equipo de WhatsApp, me llamo (NAME). Estoy teniendo problemas para registrar mi número de teléfono (+NUMBER). Aparece el mensaje 'inicio de sesión no disponible'. Por favor, ayúdenme a resolver este problema."
+    },
+    3: { // Français
+      subject: "Demande d'aide – Impossible d'enregistrer le numéro",
+      bodyTemplate: "Bonjour l'équipe WhatsApp, je m'appelle (NAME). J'ai des difficultés à enregistrer mon numéro de téléphone (+NUMBER). Le message 'connexion non disponible' apparaît. Aidez-moi à résoudre ce problème, s'il vous plaît."
+    },
+    4: { // Deutsch
+      subject: "Hilfeanfrage – Registrierung der Telefonnummer nicht möglich",
+      bodyTemplate: "Hallo WhatsApp-Team, mein Name ist (NAME). Ich habe Probleme bei der Registrierung meiner Telefonnummer (+NUMBER). Die Meldung 'Anmeldung nicht verfügbar' erscheint. Bitte helfen Sie mir, dieses Problem zu lösen."
+    }
+  };
+  
+  let currentLang = 1;            // default English
+  let currentRawNumber = "";
+  let currentCleanNumber = "";    // simpan digit saja
+  let currentName = pickRandomName();   // nama random awal
+  
+  // DOM elements
+  const phoneInput = document.getElementById('phoneNumber');
+  const errorDiv = document.getElementById('numberError');
+  const previewBox = document.getElementById('previewBox');
+  const templateBtns = document.querySelectorAll('.template-btn');
+  const sendBtn = document.getElementById('sendBtn');
+  
+  // Fungsi: ekstrak angka (hanya digit)
+  function extractDigits(str) {
+    return str.replace(/\D/g, '');
+  }
+  
+  // validasi nomor dan update
+  function validateAndClean() {
+    let raw = phoneInput.value;
+    let digits = extractDigits(raw);
+    if (digits.length === 0) {
+      errorDiv.style.display = "flex";
+      errorDiv.innerText = "⚠️ Nomor WhatsApp tidak boleh kosong.";
+      currentCleanNumber = "";
+      return false;
+    }
+    if (digits.length < 7) {
+      errorDiv.style.display = "flex";
+      errorDiv.innerText = "⚠️ Nomor terlalu pendek (minimal 7 digit + kode negara).";
+      currentCleanNumber = "";
+      return false;
+    }
+    errorDiv.style.display = "none";
+    currentCleanNumber = digits;
+    return true;
+  }
+  
+  // generate nama random (berbeda dari list yg ada)
+  function generateNewRandomName() {
+    let newName = nameList[Math.floor(Math.random() * nameList.length)];
+    // optional: bisa memastikan tidak sama persis dengan sebelumnya? tapi tidak wajib.
+    currentName = newName;
+    return currentName;
+  }
+  
+  // update preview berdasarkan template, nomor, dan nama random terbaru
+  function updatePreview() {
+    const template = templatesData[currentLang];
+    if (!template) return;
+    
+    // pastikan nomor bersih dan validasi dulu
+    validateAndClean();
+    
+    // Tampilkan nomor format internasional (dengan +)
+    let displayNumber = currentCleanNumber ? `+${currentCleanNumber}` : "[Belum diisi]";
+    
+    // Ganti placeholder (NAME) dan (+NUMBER)
+    let bodyText = template.bodyTemplate;
+    bodyText = bodyText.replace(/\(NAME\)/g, currentName);
+    bodyText = bodyText.replace(/\(\+NUMBER\)/g, displayNumber);
+    bodyText = bodyText.replace(/\+NUMBER/g, displayNumber);
+    
+    const subjectText = template.subject;
+    previewBox.innerText = `Subject: ${subjectText}\n\n${bodyText}`;
+  }
+  
+  // refresh total (validasi nomor + generate nama baru + preview)
+  function fullRefreshWithNewName() {
+    generateNewRandomName();       // ambil nama beda setiap aksi penting
+    validateAndClean();
+    updatePreview();
+  }
+  
+  // refresh tanpa mengubah nama? tapi agar lebih dinamis, saat klik template / input kita ganti nama baru
+  // sesuai kebutuhan "nama orang random minimal 20 beda beda" setiap kali aksi (pilih template/ubah nomor) => nama berubah
+  function refreshWithRandomName() {
+    generateNewRandomName();
+    validateAndClean();
+    updatePreview();
+  }
+  
+  // Event listener input nomor -> bersihkan & refresh nama random (supaya variatif)
+  function onPhoneInput() {
+    if (errorDiv.style.display === "flex") errorDiv.style.display = "none";
+    refreshWithRandomName();
+  }
+  
+  // Pilih template (1-4)
+  function bindTemplateEvents() {
+    templateBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const tempValue = parseInt(btn.getAttribute('data-temp'), 10);
+        if (tempValue >= 1 && tempValue <= 4) {
+          currentLang = tempValue;
+          // update active class
+          templateBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          // setiap ganti template --> nama random baru
+          refreshWithRandomName();
+        }
+      });
+    });
+    // set default active English
+    const defaultBtn = document.querySelector('.template-btn[data-temp="1"]');
+    if (defaultBtn) defaultBtn.classList.add('active');
+  }
+  
+  // Kirim email via mailto: Gmail
+  function sendAppeal() {
+    const isValid = validateAndClean();
+    if (!isValid || !currentCleanNumber) {
+      errorDiv.style.display = "flex";
+      errorDiv.innerText = "⚠️ Masukkan nomor WhatsApp yang valid (hanya angka).";
+      phoneInput.focus();
+      return;
+    }
+    
+    const template = templatesData[currentLang];
+    if (!template) return;
+    
+    let finalNumber = `+${currentCleanNumber}`;
+    let bodyMsg = template.bodyTemplate;
+    // ganti nama & nomor
+    bodyMsg = bodyMsg.replace(/\(NAME\)/g, currentName);
+    bodyMsg = bodyMsg.replace(/\(\+NUMBER\)/g, finalNumber);
+    bodyMsg = bodyMsg.replace(/\+NUMBER/g, finalNumber);
+    
+    const subjectMsg = template.subject;
+    const mailLink = `mailto:support@whatsapp.com?subject=${encodeURIComponent(subjectMsg)}&body=${encodeURIComponent(bodyMsg)}`;
+    window.location.href = mailLink;
+  }
+  
+  // tambahan: ketika halaman dimuat, set nama random pertama, tampilkan preview.
+  function init() {
+    // set nama acak awal
+    currentName = pickRandomName();
+    // bersihkan placeholder nomor kosong
+    phoneInput.value = "";
+    currentCleanNumber = "";
+    validateAndClean();
+    updatePreview();
+    bindTemplateEvents();
+    phoneInput.addEventListener('input', onPhoneInput);
+    phoneInput.addEventListener('blur', () => {
+      refreshWithRandomName();
+    });
+    sendBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      sendAppeal();
+    });
+  }
+  
+  init();
+</script>
+</body>
+</html>
